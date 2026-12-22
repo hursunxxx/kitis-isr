@@ -1,28 +1,87 @@
-/* Шаг 02 · карточка пары. Спецификация и цвета — в README.md. */
+/* Шаг 02 · авторская тема: тёплая бумага и мягкие предметные оттенки. */
+:root {
+  color-scheme: light;
+  --page: #f5f4ef;
+  --ink: #202b35;
+  --muted: #687783;
+  --line: #e4e6df;
+  --surface: #fffefa;
+  --accent: #287c78;
+}
 
-body { margin: 0; background: #F4F5F7; color: #15171C; font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
-h1 { font-size: 24px; letter-spacing: -0.01em; }
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(40, 124, 120, .09), transparent 28rem),
+    var(--page);
+  color: var(--ink);
+  font: 16px/1.6 Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  width: min(100% - 32px, 820px);
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+h1 {
+  margin: 0 0 28px;
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
 
 .lessons {
   display: flex;
   flex-direction: column;
-  /* TODO: gap, чтобы карточки не слипались (≥10px) */
+  gap: 13px;
 }
 
+.subject-design  { --subject-color: #c4b478; --tint: #f2eee1; --tint-light: #f9f8f2; }
+.subject-economy { --subject-color: #c478c2; --tint: #f2e1f2; --tint-light: #f9f2f9; }
+.subject-sport   { --subject-color: #78b5c4; --tint: #e1eff2; --tint-light: #f2f8f9; }
+
 .lesson-card {
-  /* TODO по README:
-     - display: flex; align-items: center; gap: 14px;
-     - border-left: 5px solid var(--subject-color);
-     - border-radius: 12px; padding: 14px 18px;
-     - background: linear-gradient(90deg, ОТТЕНК 0%, ОТТЕНК-СВЕТЛЕЕ 45%, #FFFFFF 100%);
-       (оттенки — готовые значения из таблицы README) */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 82px;
+  padding: 17px 20px;
+  border: 1px solid rgba(32, 43, 53, .07);
+  border-left: 5px solid var(--subject-color);
+  border-radius: 15px;
+  background: linear-gradient(105deg, var(--tint) 0%, var(--tint-light) 45%, #fffefa 100%);
+  box-shadow: 0 8px 22px rgba(32, 43, 53, .045);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.lesson-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(32, 43, 53, .09);
 }
 
 .lesson-num {
-  /* TODO: 40×40, border-radius 10px, белый фон, border 1px solid #E3E6EB,
-     color: var(--subject-color); font-weight: 700; центрирование через flex */
+  display: flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(32, 43, 53, .1);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--subject-color);
+  font-size: 1.05rem;
+  font-weight: 800;
 }
 
-.lesson-subject { font-weight: 600; }
-.lesson-meta { color: #5B6270; font-size: 13.5px; }
+.lesson-subject { font-weight: 750; letter-spacing: -.015em; }
+.lesson-meta { margin-top: 3px; color: var(--muted); font-size: .88rem; }
+
+@media (max-width: 480px) {
+  main { padding-top: 32px; }
+  .lesson-card { align-items: flex-start; padding: 14px; gap: 12px; }
+  .lesson-meta { font-size: .82rem; }
+}

@@ -1,19 +1,109 @@
-/* Шаг 05 · стили готовы — фокус на JS. Стили карточки можно перенести из шага 2/4. */
-body { margin: 0; background: #F4F5F7; color: #15171C; font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
-main { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
-h1 { font-size: 24px; }
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+/* Общая визуальная система расписания · шаги 04/05/07. */
+:root {
+  --ink: #202b35;
+  --muted: #6b7880;
+  --paper: #f5f4ef;
+  --surface: #fffefa;
+  --line: #e3e6df;
+  --accent: #287c78;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(40, 124, 120, .08), transparent 26rem),
+    var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  width: min(100% - 32px, 820px);
+  margin: 0 auto;
+  padding: 42px 0 64px;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: clamp(1.7rem, 4vw, 2.25rem);
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+
+#app { display: flex; flex-direction: column; gap: 12px; }
+.day-title { margin: 4px 0 5px; font-size: 1.2rem; font-weight: 800; letter-spacing: -.025em; }
+
+.lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 76px;
+  padding: 14px 17px;
+  border: 1px solid rgba(32, 43, 53, .07);
+  border-left: 5px solid #b9c3c0;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 7px 22px rgba(32, 43, 53, .045);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.lesson-card:hover { transform: translateY(-2px); box-shadow: 0 11px 25px rgba(32, 43, 53, .08); }
+.lesson-card { border-left-color: var(--subject-color); }
+.lesson-num {
+  display: flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7f8f4;
+  color: var(--subject-color);
+  font-size: 1rem;
+  font-weight: 850;
+}
+.lesson-subject { font-weight: 750; letter-spacing: -.015em; }
+.lesson-meta { margin-top: 3px; color: var(--muted); font-size: .86rem; }
+.empty { padding: 18px; border: 1px dashed #cbd4ce; border-radius: 13px; color: var(--muted); background: rgba(255,255,255,.55); }
+
+@media (max-width: 480px) {
+  main { padding-top: 30px; }
+  .lesson-card { align-items: flex-start; padding: 13px; gap: 12px; }
+  .lesson-meta { font-size: .8rem; }
+}
+
+/* Интерактивная панель шага 05. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: rgba(255, 254, 250, .85);
+}
 .days { display: flex; flex-wrap: wrap; gap: 6px; }
-.day-btn { border: 1px solid #DCE0E6; background: #fff; border-radius: 9px; padding: 8px 13px; font-weight: 600; cursor: pointer; }
-.day-btn.active { background: #15171C; color: #fff; border-color: #15171C; }
-#fav-btn { border: 1px solid #DCE0E6; background: #fff; border-radius: 9px; padding: 8px 13px; cursor: pointer; font-weight: 600; }
-#fav-btn[aria-pressed="true"] { background: #FFF4D6; border-color: #EFDCA0; }
-#timer { font-weight: 700; color: #E06A1B; }
-#app { display: flex; flex-direction: column; gap: 10px; }
-.day-title { font-size: 20px; font-weight: 700; margin: 8px 0; }
-.lesson-card { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #E3E6EB; border-left: 5px solid #C9CED6; border-radius: 12px; padding: 14px 18px; }
-.lesson-card.current { outline: 2px solid #FF8A3D; outline-offset: 1px; }
-.lesson-num { flex: none; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; background: #F1F3F6; }
-.lesson-subject { font-weight: 600; }
-.lesson-meta { color: #5B6270; font-size: 13.5px; }
-.empty { color: #5B6270; padding: 16px; }
+.day-btn, #fav-btn {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 13px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.day-btn:hover, #fav-btn:hover { border-color: var(--accent); }
+.day-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+#fav-btn[aria-pressed="true"] { border-color: #d7b96b; background: #f8f0d9; color: #725a20; }
+#timer { margin-left: auto; color: #b46b36; font-size: .9rem; font-weight: 800; }
+.lesson-card.current { outline: 2px solid #d88b4e; outline-offset: 2px; }
+@media (max-width: 560px) { #timer { width: 100%; margin-left: 0; } }

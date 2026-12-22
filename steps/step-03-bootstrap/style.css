@@ -1,0 +1,88 @@
+/* Шаг 03 · оформление поверх локального Bootstrap 5. */
+:root {
+  --ink: #202b35;
+  --muted: #6b7880;
+  --paper: #f5f4ef;
+  --surface: #fffefa;
+  --accent: #287c78;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.55 Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+.navbar {
+  min-height: 66px;
+  background: #203b43 !important;
+  box-shadow: 0 5px 18px rgba(24, 45, 50, .12);
+}
+.navbar-brand { font-weight: 800; letter-spacing: -.02em; }
+main.container { max-width: 1240px; padding-top: 30px; padding-bottom: 56px; }
+main > h1 { margin-bottom: 22px !important; font-weight: 800; letter-spacing: -.04em; }
+
+.nav-pills { gap: 7px; }
+.nav-pills .nav-link {
+  padding: 8px 16px;
+  border: 1px solid #e1e5df;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+}
+.nav-pills .nav-link.active { background: var(--accent); border-color: var(--accent); }
+
+.day-card {
+  padding: 20px;
+  border: 1px solid #e5e7e0;
+  border-radius: 17px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(32, 43, 53, .045);
+}
+.day-card h2 { margin: 0 0 16px; font-size: 1.1rem; font-weight: 800; letter-spacing: -.02em; }
+
+.lessons { display: flex; flex-direction: column; gap: 10px; }
+.subject-design  { --subject-color: #b49b4c; --tint: #f2eee1; --tint-light: #f9f8f2; }
+.subject-economy { --subject-color: #ad6ba8; --tint: #f2e1f2; --tint-light: #f9f2f9; }
+.subject-sport   { --subject-color: #4f91a2; --tint: #e1eff2; --tint-light: #f2f8f9; }
+.subject-curator { --subject-color: #ae7095; --tint: #f2e1ec; --tint-light: #f9f2f6; }
+.subject-safety  { --subject-color: #87954b; --tint: #f0f2e1; --tint-light: #f8f9f2; }
+.subject-web     { --subject-color: #ae805f; --tint: #f2e8e1; --tint-light: #f9f5f2; }
+.subject-english { --subject-color: #ae805f; --tint: #f2e8e1; --tint-light: #f9f5f2; }
+.subject-practice{ --subject-color: #ad6f73; --tint: #f2e1e2; --tint-light: #f9f2f2; }
+
+.lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  border: 1px solid rgba(32, 43, 53, .06);
+  border-left: 4px solid var(--subject-color);
+  border-radius: 12px;
+  background: linear-gradient(105deg, var(--tint) 0%, var(--tint-light) 48%, #fff 100%);
+}
+.lesson-num {
+  display: flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e5e7e0;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--subject-color);
+  font-weight: 800;
+}
+.lesson-subject { font-weight: 750; font-size: .9rem; }
+.lesson-meta { margin-top: 2px; color: var(--muted); font-size: .78rem; }
+
+.table { --bs-table-bg: transparent; margin-top: 28px; border-color: #e2e5df; }
+.table thead th { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; }
+footer { padding: 20px; color: var(--muted); text-align: center; }
+@media (max-width: 575px) {
+  main.container { padding-top: 22px; }
+  .day-card { padding: 16px; }
+}
